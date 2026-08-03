@@ -134,6 +134,7 @@ fun NavController(){
                             updateSelectedList = { isSelected, anime ->
                                 myappViewModel.updateSelectedList(isSelected, anime)
                             },
+                            resetSearch = {myappViewModel.resetsearch()},
                             searchanime = { query -> myappViewModel.searchAnime(query) }
             )
 

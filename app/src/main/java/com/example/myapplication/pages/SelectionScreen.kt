@@ -74,6 +74,7 @@ fun SelectionScreen(
     navigateRecommend: () -> Unit,
     updateSelectedList: (Boolean, AnimeData) -> Unit,
     searchanime: (String) -> Unit,
+    resetSearch: () -> Unit,
 ) {
     LaunchedEffect(Unit) {
 
@@ -118,7 +119,7 @@ fun SelectionScreen(
                     onSearch = { searchanime(query) },
                     onResetQuery = {
                         query = ""
-                        onLoadData()
+                        resetSearch()
                     }
                 )
 

@@ -45,6 +45,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application){
         }
     }
 
+
     fun searchAnime(query: String) {
         if (query.isBlank()) return
 
@@ -62,6 +63,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application){
         }
     }
 
+    fun resetsearch(){
+        if (loading) return
+
+        loading = true
+
+        viewModelScope.launch {
+            try {
+                val resposta = RetrofitClient.apiService.getTopAnimes(1)
+                animeList = resposta.data
+                querypage= 1
+
+            } catch (e: Exception) {
+                println("Erro ao buscar animes: ${e.message}")
+            } finally {
+                loading = false
+            }
+        }
+    }
     fun updateSelectedList(isSelected: Boolean,anime: AnimeData){
         selectedList = if (isSelected) {
             selectedList - anime
@@ -123,6 +142,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application){
                 println("Erro ao buscar recomendações: ${e.message}")
             }
             finally {
+                candidatesList = candidatesList.distinctBy { it.id }
             }
         }
     }
